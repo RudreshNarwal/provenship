@@ -7,11 +7,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LICENSES_DIR="$ROOT/licenses"
 SKILLS_DIR="$ROOT/skills"
-SP_REF="${1:-v5.1.0}"
+SP_REF="${1:-v7.1.0}"
 KP_REF="${2:-main}"
-# frontend-design ships through the claude-plugins-official marketplace (no version field); pin by
-# commit. `git clone --branch` rejects a bare SHA, so we clone then `checkout` the ref below.
-FD_REF="${3:-ac16ffafcd70}"
+# frontend-design ships through the claude-plugins-official marketplace; pin by commit so
+# `git clone --branch` isn't required (we clone then `checkout` the ref below).
+FD_REF="${3:-30202c767cfa}"
 
 SP_REPO="https://github.com/obra/superpowers.git"
 KP_REPO="https://github.com/forrestchang/andrej-karpathy-skills.git"
@@ -19,7 +19,8 @@ FD_REPO="https://github.com/anthropics/claude-plugins-official.git"
 
 SP_SKILLS=(brainstorming writing-plans test-driven-development subagent-driven-development \
   executing-plans requesting-code-review receiving-code-review systematic-debugging \
-  verification-before-completion finishing-a-development-branch using-git-worktrees)
+  verification-before-completion finishing-a-development-branch using-git-worktrees \
+  writing-skills)
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
@@ -45,8 +46,11 @@ cp -R "$tmp/cpp/plugins/frontend-design/skills/frontend-design" "$SKILLS_DIR/fro
 # frontend-design is Apache-2.0 — preserve its license text alongside the MIT ones.
 cp "$tmp/cpp/plugins/frontend-design/LICENSE" "$LICENSES_DIR/frontend-design.LICENSE"
 
-# Re-namespace every vendored file (NOT the main provenship skill — it's already correct).
-find "$SKILLS_DIR" -type f -not -path "$SKILLS_DIR/provenship/*" \
+# Re-namespace every vendored file (skip first-party skills: provenship, website-taste, update).
+find "$SKILLS_DIR" -type f \
+  -not -path "$SKILLS_DIR/provenship/*" \
+  -not -path "$SKILLS_DIR/website-taste/*" \
+  -not -path "$SKILLS_DIR/update/*" \
   \( -name "*.md" -o -name "*.dot" -o -name "*.ts" -o -name "*.js" -o -name "*.cjs" -o -name "*.sh" -o -name "*.html" \) -print0 \
   | xargs -0 perl -pi -e 's/andrej-karpathy-skills:karpathy-guidelines/provenship:karpathy-guidelines/g; s/superpowers:/provenship:/g'
 

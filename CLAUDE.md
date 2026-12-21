@@ -54,7 +54,7 @@ skills/
     cost-table.py      # per-stage token/cost attribution from session transcripts
   website-taste/       # first-party: marketing-site / landing-page process + claims-check.sh
   update/              # first-party: /provenship:update
-  <13 vendored skills> # pinned upstream copies — DO NOT hand-edit (see below)
+  <14 vendored skills> # pinned upstream copies — DO NOT hand-edit (see below)
 scripts/
   install-gstack.sh    # installs the one un-vendorable dependency (idempotent)
   sync-vendored.sh     # re-pulls upstream skills + re-applies the namespace rewrite
@@ -88,19 +88,19 @@ user has installed.
   `.superpowers/brainstorm/`, `docs/superpowers/specs/`) → **left untouched**; these are directory
   paths, not skill references, and they keep working.
 
-**Vendored skills (13 dirs):**
-- From **superpowers** (https://github.com/obra/superpowers, MIT © Jesse Vincent, pinned v5.1.0):
+**Vendored skills (14 dirs):**
+- From **superpowers** (https://github.com/obra/superpowers, MIT © Jesse Vincent, pinned v7.1.0):
   brainstorming, writing-plans, test-driven-development, subagent-driven-development, executing-plans,
   requesting-code-review, receiving-code-review, systematic-debugging, verification-before-completion,
-  finishing-a-development-branch, using-git-worktrees.
+  finishing-a-development-branch, using-git-worktrees, writing-skills.
 - From **andrej-karpathy-skills** (https://github.com/forrestchang/andrej-karpathy-skills, MIT ©
   forrestchang, pinned v1.0.0): karpathy-guidelines.
 - From **claude-plugins-official** (https://github.com/anthropics/claude-plugins-official, **Apache-2.0**
-  © Anthropic, pinned commit `ac16ffafcd70`): frontend-design. Required only for UI work; its
+  © Anthropic, pinned commit `30202c767cfa`): frontend-design. Required only for UI work; its
   Apache-2.0 license is preserved in `licenses/frontend-design.LICENSE`.
 
-`using-git-worktrees` is included because it's transitively referenced by the others; the reference
-closure was verified (no dangling `provenship:` refs).
+`using-git-worktrees` and `writing-skills` are included because they are transitively referenced by
+the others; the reference closure was verified (no dangling `provenship:` refs).
 
 **gstack is NOT bundled.** It's a declared runtime dependency, checked in the skill's Phase 0 and
 installed via `scripts/install-gstack.sh`. Used in Phases 5–6 (`/qa`, `/qa-only`, `/browse`,
@@ -124,8 +124,7 @@ installed via `scripts/install-gstack.sh`. Used in Phases 5–6 (`/qa`, `/qa-onl
   4. JSON manifests are valid
   5. no personal or product-specific references in the first-party skills
   6. `claims-check.sh` parses
-- Git: commit messages end with the project's Co-Authored-By trailer. Don't push or create the GitHub
-  repo unless asked — the remote does not exist yet and the name hasn't been claimed.
+- Git: commit messages end with the project's Co-Authored-By trailer. Don't push unless asked.
 
 ## How the main skill works (quick map)
 
@@ -164,11 +163,7 @@ installed via `scripts/install-gstack.sh`. Used in Phases 5–6 (`/qa`, `/qa-onl
 ## Known limitations / open items
 
 - **`docs/example-report/` is fabricated/illustrative**, clearly labeled. Replace with a real
-  captured run (real screenshots in `assets/`, real `cost-table.py` output) before any public launch.
-- **Not pushed to GitHub**; name not yet claimed/verified on GitHub or the plugin marketplaces.
-- **Plugin install not yet end-to-end tested** — manifests are schema-valid and match known-good
-  installed plugins, but `/plugin marketplace add` against a local clone hasn't been run to confirm
-  Claude Code loads `provenship` + the vendored skills. Closing this is the main pre-launch gap.
+  captured run (real screenshots in `assets/`, real `cost-table.py` output) when ready.
 
 ## Conventions
 

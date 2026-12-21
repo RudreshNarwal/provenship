@@ -50,14 +50,18 @@ FETCH_TIMEOUT = 10  # seconds
 # Bundled fallback. USD per 1,000,000 tokens. First substring match on the model
 # id wins. Used offline, or when a model isn't present in the live data.
 STATIC_PRICING: list[tuple[str, dict]] = [
+    ("opus-5-5",      {"input": 4.0,  "output": 20.0, "cache_write": 5.00,  "cache_read": 0.40}),
+    ("opus-5",        {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50}),
     ("opus-4-8-fast", {"input": 10.0, "output": 50.0, "cache_write": 12.50, "cache_read": 1.00}),
-    ("opus-4-8", {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50}),
-    ("opus-4-5", {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50}),
-    ("opus-4-6", {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50}),
-    ("opus-4-7", {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50}),
-    ("opus",     {"input": 15.0, "output": 75.0, "cache_write": 18.75, "cache_read": 1.50}),
-    ("sonnet",   {"input": 3.0,  "output": 15.0, "cache_write": 3.75,  "cache_read": 0.30}),
-    ("haiku",    {"input": 1.0,  "output": 5.0,  "cache_write": 1.25,  "cache_read": 0.10}),
+    ("opus-4-8",      {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50}),
+    ("opus-4-5",      {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50}),
+    ("opus-4-6",      {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50}),
+    ("opus-4-7",      {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50}),
+    ("opus",          {"input": 15.0, "output": 75.0, "cache_write": 18.75, "cache_read": 1.50}),
+    ("sonnet-5",      {"input": 2.0,  "output": 10.0, "cache_write": 2.50,  "cache_read": 0.20}),
+    ("sonnet",        {"input": 3.0,  "output": 15.0, "cache_write": 3.75,  "cache_read": 0.30}),
+    ("haiku-5",       {"input": 0.10, "output": 0.50, "cache_write": 0.125, "cache_read": 0.01}),
+    ("haiku",         {"input": 1.0,  "output": 5.0,  "cache_write": 1.25,  "cache_read": 0.10}),
 ]
 DEFAULT_RATES = {"input": 3.0, "output": 15.0, "cache_write": 3.75, "cache_read": 0.30}
 PRE_MARKER_GRACE = timedelta(minutes=30)

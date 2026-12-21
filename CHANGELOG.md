@@ -6,6 +6,23 @@ All notable changes to Provenship are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-22
+
+### Changed
+- **Vendored skills bumped to latest upstream:** `superpowers` `5.1.0` → `7.1.0` (adding
+  transitively referenced `writing-skills` to keep reference closure intact) and `frontend-design`
+  `ac16ffafcd70` → `30202c767cfa`. Updated `VENDORED.md`, `CLAUDE.md`, and `scripts/sync-vendored.sh`
+  defaults.
+- **`scripts/install-gstack.sh`:** pass `--pack full` to gstack's `./setup` so Phases 5–6 skills
+  (`qa-only`, `browse`, `design-review`, `plan-design-review`, `land-and-deploy`,
+  `setup-browser-cookies`) stay linked on gstack releases that default to the Core pack.
+- **`scripts/sync-vendored.sh`:** exclude all first-party skills (`provenship`, `website-taste`,
+  `update`) from the vendored namespace rewrite.
+- **`cost-table.py`:** added Claude 5 (`opus-5-5`, `opus-5`, `sonnet-5`, `haiku-5`) rates to the
+  offline static fallback table.
+- **`README.md` / `CLAUDE.md`:** updated the README version badge to `0.3.0` and removed obsolete
+  pre-launch notes from `CLAUDE.md`.
+
 ## [0.3.0] - 2026-11-27
 
 ### Added
@@ -135,7 +152,9 @@ All notable changes to Provenship are documented here. The format is based on
 - gstack declared as a runtime dependency with `scripts/install-gstack.sh`.
 - `cost-table.py` per-stage token/cost attribution, vendoring sync + lint scripts, CI, and docs.
 
-[Unreleased]: https://github.com/RudreshNarwal/provenship/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/RudreshNarwal/provenship/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/RudreshNarwal/provenship/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/RudreshNarwal/provenship/compare/v0.2.3...v0.3.0
 [0.2.3]: https://github.com/RudreshNarwal/provenship/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/RudreshNarwal/provenship/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/RudreshNarwal/provenship/compare/v0.2.0...v0.2.1

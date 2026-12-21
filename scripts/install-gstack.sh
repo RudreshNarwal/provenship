@@ -37,15 +37,18 @@ fi
 command -v bun >/dev/null 2>&1 || { echo "ERROR: Bun is required (https://bun.sh/). Install it and re-run."; exit 1; }
 
 # --- gstack clone + setup --------------------------------------------------
+# Pass --pack full so Phases 5-6 skills (qa-only, browse, design-review,
+# plan-design-review, land-and-deploy, setup-browser-cookies) stay linked even
+# on gstack releases that default to the Core pack.
 if [ -d "$GSTACK_DIR/.git" ]; then
   echo "gstack already present at $GSTACK_DIR"
   if confirm "Pull latest and re-run setup?"; then
-    git -C "$GSTACK_DIR" pull --ff-only && ( cd "$GSTACK_DIR" && ./setup )
+    git -C "$GSTACK_DIR" pull --ff-only && ( cd "$GSTACK_DIR" && ./setup --pack full )
   fi
 else
   echo "Cloning gstack into $GSTACK_DIR ..."
   git clone --single-branch --depth 1 "$REPO" "$GSTACK_DIR"
-  ( cd "$GSTACK_DIR" && ./setup )
+  ( cd "$GSTACK_DIR" && ./setup --pack full )
 fi
 
 # --- Playwright browser (gstack's ./setup usually handles this; ensure it) --

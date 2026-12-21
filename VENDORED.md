@@ -2,7 +2,7 @@
 
 Provenship bundles a pinned snapshot of several permissively-licensed skills so it installs as one
 self-contained plugin — all MIT, plus one Apache-2.0 (`frontend-design`). Each skill below was copied
-verbatim from its upstream source on **2026-06-13**, then had its internal skill references
+verbatim from its upstream source on **2026-12-22**, then had its internal skill references
 re-namespaced from the upstream prefix to `provenship:` (so they resolve to the bundled copies
 regardless of what else you have installed). No logic was changed.
 
@@ -12,12 +12,12 @@ version with [`scripts/sync-vendored.sh`](./scripts/sync-vendored.sh).
 ## superpowers — MIT © 2025 Jesse Vincent
 
 - Source: https://github.com/obra/superpowers
-- Version pinned: **5.1.0**
+- Version pinned: **7.1.0**
 - License: MIT (`licenses/superpowers.LICENSE`)
 - Skills vendored: `brainstorming`, `writing-plans`, `test-driven-development`,
   `subagent-driven-development`, `executing-plans`, `requesting-code-review`,
   `receiving-code-review`, `systematic-debugging`, `verification-before-completion`,
-  `finishing-a-development-branch`, `using-git-worktrees`
+  `finishing-a-development-branch`, `using-git-worktrees`, `writing-skills`
 
 ## andrej-karpathy-skills — MIT © forrestchang
 
@@ -28,7 +28,7 @@ version with [`scripts/sync-vendored.sh`](./scripts/sync-vendored.sh).
 
 ## gstack — NOT vendored (runtime dependency)
 
-- Source: https://github.com/garrytan/gstack — MIT © 2026 Garry Tan — version 1.33.2.0 at time of writing
+- Source: https://github.com/garrytan/gstack — MIT © 2026 Garry Tan — version 1.113.1.0 at time of writing
 - gstack is a ~1 GB Bun/TypeScript product with a compiled `browse` CLI and a Chrome extension;
   it cannot be sensibly bundled. Provenship declares it as a dependency, checks for it in Phase 0,
   and ships `scripts/install-gstack.sh` to install it. Used in Phases 5–6
@@ -38,7 +38,7 @@ version with [`scripts/sync-vendored.sh`](./scripts/sync-vendored.sh).
 
 - Source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design
   (distributed via the `claude-plugins-official` marketplace)
-- Version pinned: commit **`ac16ffafcd70`** (no version field is published; date-pinned 2026-06-13)
+- Version pinned: commit **`30202c767cfa`** (date-pinned 2026-12-22)
 - License: **Apache-2.0** (`licenses/frontend-design.LICENSE`) — the one non-MIT bundled skill;
   Apache-2.0 is permissive and redistributable inside this MIT repo with its license text preserved.
   No `NOTICE` file exists upstream. Copied verbatim with no namespace references and no changes
